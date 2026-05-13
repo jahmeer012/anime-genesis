@@ -2,6 +2,8 @@ import discord
 from discord.ext import commands
 from discord import app_commands
 
+RULES_CHANNEL_ID = 1504174192147435761
+
 RULES = {
     "1️⃣ General Rules & Terms": (
         discord.Color.blurple(),
@@ -73,6 +75,19 @@ RULE_OPTIONS = [
 ]
 
 
+def build_rules_embed():
+    embed = discord.Embed(
+        title="📜 Astral Server Rules",
+        description=(
+            "Welcome to **Astral**! Please read and follow all of our rules.\n\n"
+            "Use the dropdown below to browse each rule section."
+        ),
+        color=discord.Color.gold(),
+    )
+    embed.set_footer(text="Violating these rules may result in warns, mutes, or bans.")
+    return embed
+
+
 class RulesSelect(discord.ui.Select):
     def __init__(self):
         super().__init__(
@@ -80,6 +95,7 @@ class RulesSelect(discord.ui.Select):
             min_values=1,
             max_values=1,
             options=RULE_OPTIONS,
+            custom_id="rules_select",
         )
 
     async def callback(self, interaction: discord.Interaction):
@@ -103,19 +119,27 @@ class RulesView(discord.ui.View):
 class Rules(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
+        bot.add_view(RulesView())
+
+    @commands.Cog.listener()
+    async def on_ready(self):
+        channel = self.bot.get_channel(RULES_CHANNEL_ID)
+        if not channel:
+            print(f"Rules: channel {RULES_CHANNEL_ID} not found.")
+            return
+
+        async for msg in channel.history(limit=20):
+            if msg.author == self.bot.user and msg.embeds:
+                if msg.embeds[0].title and "Astral Server Rules" in msg.embeds[0].title:
+                    print("Rules: panel already posted, skipping.")
+                    return
+
+        await channel.send(embed=build_rules_embed(), view=RulesView())
+        print(f"Rules: posted rules panel to #{channel.name}")
 
     @app_commands.command(name="rules", description="View the Astral server rules")
     async def rules(self, interaction: discord.Interaction):
-        embed = discord.Embed(
-            title="📜 Astral Server Rules",
-            description=(
-                "Welcome to **Astral**! Please read and follow all of our rules.\n\n"
-                "Use the dropdown below to browse each rule section."
-            ),
-            color=discord.Color.gold(),
-        )
-        embed.set_footer(text="Violating these rules may result in warns, mutes, or bans.")
-        await interaction.response.send_message(embed=embed, view=RulesView())
+        await interaction.response.send_message(embed=build_rules_embed(), view=RulesView())
 
 
 async def setup(bot):

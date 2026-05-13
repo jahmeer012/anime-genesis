@@ -1,7 +1,7 @@
 import os
 import asyncio
 import discord
-from discord.ext import commands, tasks
+from discord.ext import commands
 from discord import app_commands
 from collections import defaultdict
 
@@ -16,11 +16,9 @@ for _opus_name in ("libopus.so.0", "libopus.so", "libopus"):
         continue
 
 TOKEN = os.getenv("DISCORD_TOKEN")
-CHANNEL_ID = 1504174202033274920
-MESSAGE = "# Daily reminder u get rewarded for being a carrier go apply in <#1440110451936460982> ✌️"
 
 ALLOWED_ROLE_ID = 1413291269136056431
-ADMIN_COMMANDS = {"announce", "sendnow"}
+ADMIN_COMMANDS = {"announce"}
 
 # Snipe storage: channel_id → {content, author, timestamp, attachments}
 snipe_cache = {}
@@ -107,8 +105,6 @@ async def on_ready():
     except Exception as e:
         print(f"Global clear failed: {e}")
 
-    if not send_message.is_running():
-        send_message.start()
 
 
 @bot.event
@@ -153,21 +149,6 @@ async def on_guild_join(guild):
         print(f"Auto-synced commands to new guild: {guild.name}")
     except Exception as e:
         print(f"Auto-sync failed for {guild.name}: {e}")
-
-
-@tasks.loop(hours=1)
-async def send_message():
-    channel = bot.get_channel(CHANNEL_ID)
-    if channel:
-        await channel.send(MESSAGE)
-
-
-@bot.tree.command(name="sendnow", description="[Admin] Manually send the carrier reminder message")
-async def sendnow(interaction: discord.Interaction):
-    channel = bot.get_channel(CHANNEL_ID)
-    if channel:
-        await channel.send(MESSAGE)
-    await interaction.response.send_message("✅ Reminder sent!", ephemeral=True)
 
 
 @bot.tree.error
