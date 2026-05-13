@@ -5,8 +5,8 @@ from discord import app_commands
 RULES_CHANNEL_ID = 1504174192147435761
 
 RULES = {
-    "1️⃣ General Rules & Terms": (
-        discord.Color.blurple(),
+    "📕 General Rules & Terms": (
+        discord.Color.red(),
         (
             "• The Astral Discord server follows the **Terms of Service** and **Community Guidelines**.\n"
             "• Please try to talk within the server in **English**, and avoid using other languages.\n"
@@ -17,7 +17,7 @@ RULES = {
             "• No **inappropriate names** or **profile pictures**."
         ),
     ),
-    "2️⃣ Respect & Engagement": (
+    "📗 Respect & Engagement": (
         discord.Color.green(),
         (
             "• Always be **respectful** towards everyone no matter their role or place within the server.\n"
@@ -26,7 +26,7 @@ RULES = {
             "• Do whatever it takes to not start or engage within **unnecessary drama**."
         ),
     ),
-    "3️⃣ Guidelines": (
+    "📙 Guidelines": (
         discord.Color.orange(),
         (
             "• Do **not** ask for levels, staff roles like mod, roles, or anything — you can obtain these through time, dedication, & maturity.\n"
@@ -34,8 +34,8 @@ RULES = {
             "• Do **not** use **alt accounts** to access the server. You will be banned permanently on them and your main account. You may only use alts if your main account has been suspended."
         ),
     ),
-    "4️⃣ Discord Terms & Guidelines": (
-        discord.Color.red(),
+    "📘 Discord Terms & Guidelines": (
+        discord.Color.blue(),
         (
             "• **Raiding** any servers will lead to a permanent ban. This goes for any form of targeted harassment.\n"
             "• Do not post any form of **derogatory slurs** intended to harm and offend a certain group or individual.\n"
@@ -44,14 +44,14 @@ RULES = {
             "• Do **not** attack a person or community based on race, ethnicity, nationality, gender, religion, or disabilities — this will lead to a **permanent ban**."
         ),
     ),
-    "5️⃣ Privacy & Involvement": (
+    "📓 Privacy & Involvement": (
         discord.Color.purple(),
         (
             "• Do **not** bring any third-party members into the server to cause unnecessary drama and distress within our staff.\n"
             "• Do **not** bypass mutes, bans, or kicks within the server."
         ),
     ),
-    "6️⃣ E-Quarantined System": (
+    "📔 E-Quarantined System & Punishments": (
         discord.Color.dark_red(),
         (
             "• The **e-quarantined** role is given to any user who has broken a rule that requires a more serious punishment.\n"
@@ -77,21 +77,25 @@ RULE_OPTIONS = [
 
 def build_rules_embed():
     embed = discord.Embed(
-        title="📜 Astral Server Rules",
+        title="Server Guidelines",
         description=(
-            "Welcome to **Astral**! Please read and follow all of our rules.\n\n"
-            "Use the dropdown below to browse each rule section."
+            "**Welcome to Astral! We are glad you are here.**\n\n"
+            "Here you will find the primary guidelines that help maintain a respectful, safe, and enjoyable environment for all members. "
+            "Please ensure you follow these rules, as violations may result in disciplinary actions.\n\n"
+            "While the list provided covers the most important expectations, it is not exhaustive. "
+            "Staff may enforce additional rules or take action at their discretion when necessary to preserve a positive and orderly community atmosphere.\n\n"
+            "If you are ever uncertain about a rule, or if you wish to raise concerns, suggestions, or questions, please feel free to reach out to any staff member. "
+            "We are here to help ensure that your experience in Astral is both enjoyable and welcoming."
         ),
-        color=discord.Color.gold(),
+        color=discord.Color.dark_theme(),
     )
-    embed.set_footer(text="Violating these rules may result in warns, mutes, or bans.")
     return embed
 
 
 class RulesSelect(discord.ui.Select):
     def __init__(self):
         super().__init__(
-            placeholder="Select a rule section to view...",
+            placeholder="Make A Selection",
             min_values=1,
             max_values=1,
             options=RULE_OPTIONS,
@@ -102,7 +106,7 @@ class RulesSelect(discord.ui.Select):
         chosen = self.values[0]
         color, text = RULES[chosen]
         embed = discord.Embed(
-            title=f"📋 {chosen}",
+            title=chosen,
             description=text,
             color=color,
         )
@@ -130,7 +134,7 @@ class Rules(commands.Cog):
 
         async for msg in channel.history(limit=20):
             if msg.author == self.bot.user and msg.embeds:
-                if msg.embeds[0].title and "Astral Server Rules" in msg.embeds[0].title:
+                if msg.embeds[0].title and "Server Guidelines" in msg.embeds[0].title:
                     print("Rules: panel already posted, skipping.")
                     return
 
