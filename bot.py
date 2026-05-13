@@ -17,7 +17,7 @@ for _opus_name in ("libopus.so.0", "libopus.so", "libopus"):
 
 TOKEN = os.getenv("DISCORD_TOKEN")
 
-ALLOWED_ROLE_ID = 1413291269136056431
+ALLOWED_ROLE_ID = 614899168024068137
 ADMIN_COMMANDS = {"announce"}
 
 # Snipe storage: channel_id → {content, author, timestamp, attachments}

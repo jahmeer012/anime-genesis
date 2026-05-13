@@ -120,6 +120,17 @@ class RulesView(discord.ui.View):
         self.add_item(RulesSelect())
 
 
+async def post_and_pin_rules(channel: discord.TextChannel):
+    await channel.purge(limit=20, check=lambda m: m.author == channel.guild.me)
+
+    msg = await channel.send(embed=build_rules_embed(), view=RulesView())
+    try:
+        await msg.pin()
+    except discord.Forbidden:
+        pass
+    return msg
+
+
 class Rules(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
@@ -138,12 +149,27 @@ class Rules(commands.Cog):
                     print("Rules: panel already posted, skipping.")
                     return
 
-        await channel.send(embed=build_rules_embed(), view=RulesView())
-        print(f"Rules: posted rules panel to #{channel.name}")
+        await post_and_pin_rules(channel)
+        print(f"Rules: posted and pinned rules panel to #{channel.name}")
 
     @app_commands.command(name="rules", description="View the Astral server rules")
     async def rules(self, interaction: discord.Interaction):
         await interaction.response.send_message(embed=build_rules_embed(), view=RulesView())
+
+    @app_commands.command(name="rules_refresh", description="[Admin] Delete and repost the pinned rules panel")
+    async def rules_refresh(self, interaction: discord.Interaction):
+        if not interaction.user.guild_permissions.administrator:
+            await interaction.response.send_message("❌ You need administrator permission to do that.", ephemeral=True)
+            return
+
+        await interaction.response.defer(ephemeral=True)
+        channel = self.bot.get_channel(RULES_CHANNEL_ID)
+        if not channel:
+            await interaction.followup.send("❌ Rules channel not found.", ephemeral=True)
+            return
+
+        await post_and_pin_rules(channel)
+        await interaction.followup.send(f"✅ Rules panel refreshed and pinned in {channel.mention}!", ephemeral=True)
 
 
 async def setup(bot):
