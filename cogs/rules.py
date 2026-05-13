@@ -75,6 +75,9 @@ RULE_OPTIONS = [
 ]
 
 
+RULES_GIF_URL = "https://klipy.com/gifs/chace-crawford-the-boys--k01KREXFQXBFCZ7STZN218DDT32"
+
+
 def build_rules_embed():
     embed = discord.Embed(
         title="Server Guidelines",
@@ -89,6 +92,7 @@ def build_rules_embed():
         ),
         color=discord.Color.dark_theme(),
     )
+    embed.set_image(url=RULES_GIF_URL)
     return embed
 
 
