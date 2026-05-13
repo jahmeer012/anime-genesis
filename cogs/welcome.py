@@ -3,6 +3,7 @@ from discord.ext import commands
 
 WELCOME_CHANNEL_ID = 1504174195066802248
 GENERAL_CHANNEL_ID = 1504174202033274920
+AUTO_ROLE_ID = 1504174172098527402
 
 
 class Welcome(commands.Cog):
@@ -40,6 +41,13 @@ class Welcome(commands.Cog):
             text=f"Anime Genesis • {member.guild.member_count:,} members",
             icon_url=member.guild.icon.url if member.guild.icon else None,
         )
+
+        role = member.guild.get_role(AUTO_ROLE_ID)
+        if role:
+            try:
+                await member.add_roles(role, reason="Auto-role on join")
+            except discord.Forbidden:
+                print(f"Welcome: missing permission to assign role {AUTO_ROLE_ID}")
 
         if channel:
             await channel.send(embed=embed)
