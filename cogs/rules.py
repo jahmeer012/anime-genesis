@@ -1,0 +1,122 @@
+import discord
+from discord.ext import commands
+from discord import app_commands
+
+RULES = {
+    "1️⃣ General Rules & Terms": (
+        discord.Color.blurple(),
+        (
+            "• The Astral Discord server follows the **Terms of Service** and **Community Guidelines**.\n"
+            "• Please try to talk within the server in **English**, and avoid using other languages.\n"
+            "• Please avoid **spamming** within the server.\n"
+            "• Use each category, voice channel, and text channel to their **specified purpose**.\n"
+            "• Please don't make **sexual comments** or engage in sexual activities with members in & outside the server.\n"
+            "• **No impersonation** is allowed — staff, community figures & members.\n"
+            "• No **inappropriate names** or **profile pictures**."
+        ),
+    ),
+    "2️⃣ Respect & Engagement": (
+        discord.Color.green(),
+        (
+            "• Always be **respectful** towards everyone no matter their role or place within the server.\n"
+            "• Use **common sense** and think about what you're sending before you send it.\n"
+            "• Do not be unnecessarily **toxic or offensive** towards other members, even if it's jokes or for comedic purpose.\n"
+            "• Do whatever it takes to not start or engage within **unnecessary drama**."
+        ),
+    ),
+    "3️⃣ Guidelines": (
+        discord.Color.orange(),
+        (
+            "• Do **not** ask for levels, staff roles like mod, roles, or anything — you can obtain these through time, dedication, & maturity.\n"
+            "• Do **not** post **NSFW content** anywhere within the server. Breaking this rule will result in being e-quarantined, and could lead to a ban.\n"
+            "• Do **not** use **alt accounts** to access the server. You will be banned permanently on them and your main account. You may only use alts if your main account has been suspended."
+        ),
+    ),
+    "4️⃣ Discord Terms & Guidelines": (
+        discord.Color.red(),
+        (
+            "• **Raiding** any servers will lead to a permanent ban. This goes for any form of targeted harassment.\n"
+            "• Do not post any form of **derogatory slurs** intended to harm and offend a certain group or individual.\n"
+            "• Do not discuss or joke about topics related to **rape, terrorism**, and other sensitive topics.\n"
+            "• All users must be **over the age of 13** to use Discord.\n"
+            "• Do **not** attack a person or community based on race, ethnicity, nationality, gender, religion, or disabilities — this will lead to a **permanent ban**."
+        ),
+    ),
+    "5️⃣ Privacy & Involvement": (
+        discord.Color.purple(),
+        (
+            "• Do **not** bring any third-party members into the server to cause unnecessary drama and distress within our staff.\n"
+            "• Do **not** bypass mutes, bans, or kicks within the server."
+        ),
+    ),
+    "6️⃣ E-Quarantined System": (
+        discord.Color.dark_red(),
+        (
+            "• The **e-quarantined** role is given to any user who has broken a rule that requires a more serious punishment.\n"
+            "• With the role you will have **no access** to any public channels until the role is removed — only access to a quarantined chat.\n"
+            "• You will keep the role for **up to 24 hours**. If you refuse to comply you will be **banned immediately**.\n\n"
+            "**✰ Specific Server Punishments ✰**\n\n"
+            "**✰ Warns ✰**\n"
+            "Text Wall · Slur Bait · Role Begging · Self Promo outside specified channel\n"
+            "*(1st: warn | 2nd: 15m mute)*\n\n"
+            "**✰ Mutes ✰**\n"
+            "Bypassing Blacklisted Words *(30m → 1h → 6h)* · General Harassment *(30m → 1h)* · Spamming *(15m)* · Soft NSFW *(1h)* · Excessive Weirdness *(15m → 30m)* · Promoting Suicide *(1h)*\n\n"
+            "**✰ Instant Bans ✰**\n"
+            "Pedophilia · Incest · Zoophilia · Homophobia · Using Slurs in Discrimination · Disrespecting the Dead · 9/11 Jokes · School Shooter Jokes · NSFW · R\\*pe Jokes · Sexual Harassment · Doxxing · Alt Accounts/Ban Evasion · Flashing guns on camera · Supporting discriminatory/unlawful acts"
+        ),
+    ),
+}
+
+RULE_OPTIONS = [
+    discord.SelectOption(label=name.split(" ", 1)[1], emoji=name[0], value=name)
+    for name in RULES
+]
+
+
+class RulesSelect(discord.ui.Select):
+    def __init__(self):
+        super().__init__(
+            placeholder="Select a rule section to view...",
+            min_values=1,
+            max_values=1,
+            options=RULE_OPTIONS,
+        )
+
+    async def callback(self, interaction: discord.Interaction):
+        chosen = self.values[0]
+        color, text = RULES[chosen]
+        embed = discord.Embed(
+            title=f"📋 {chosen}",
+            description=text,
+            color=color,
+        )
+        embed.set_footer(text="Astral Server Rules")
+        await interaction.response.send_message(embed=embed, ephemeral=True)
+
+
+class RulesView(discord.ui.View):
+    def __init__(self):
+        super().__init__(timeout=None)
+        self.add_item(RulesSelect())
+
+
+class Rules(commands.Cog):
+    def __init__(self, bot):
+        self.bot = bot
+
+    @app_commands.command(name="rules", description="View the Astral server rules")
+    async def rules(self, interaction: discord.Interaction):
+        embed = discord.Embed(
+            title="📜 Astral Server Rules",
+            description=(
+                "Welcome to **Astral**! Please read and follow all of our rules.\n\n"
+                "Use the dropdown below to browse each rule section."
+            ),
+            color=discord.Color.gold(),
+        )
+        embed.set_footer(text="Violating these rules may result in warns, mutes, or bans.")
+        await interaction.response.send_message(embed=embed, view=RulesView())
+
+
+async def setup(bot):
+    await bot.add_cog(Rules(bot))
