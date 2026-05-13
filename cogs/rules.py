@@ -75,7 +75,7 @@ RULE_OPTIONS = [
 ]
 
 
-RULES_GIF_URL = "https://klipy.com/gifs/chace-crawford-the-boys--k01KREXFQXBFCZ7STZN218DDT32"
+RULES_GIF_URL = "https://media.klipy.com/gifs/k01KREXFQXBFCZ7STZN218DDT32/original/original.gif"
 
 
 def build_rules_embed():
