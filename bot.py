@@ -25,6 +25,7 @@ snipe_cache = {}
 
 intents = discord.Intents.default()
 intents.message_content = True
+intents.members = True
 
 
 class CustomTree(app_commands.CommandTree):
@@ -81,6 +82,7 @@ COGS = [
     "cogs.playlists",
     "cogs.rules",
     "cogs.tickets",
+    "cogs.welcome",
 ]
 
 
