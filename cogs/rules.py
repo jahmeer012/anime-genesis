@@ -8,7 +8,7 @@ RULES = {
     "📕 General Rules & Terms": (
         discord.Color.red(),
         (
-            "• The Astral Discord server follows the **Terms of Service** and **Community Guidelines**.\n"
+            "• The Anime Genesis Discord server follows the **Terms of Service** and **Community Guidelines**.\n"
             "• Please try to talk within the server in **English**, and avoid using other languages.\n"
             "• Please avoid **spamming** within the server.\n"
             "• Use each category, voice channel, and text channel to their **specified purpose**.\n"
@@ -82,13 +82,13 @@ def build_rules_embed():
     embed = discord.Embed(
         title="Server Guidelines",
         description=(
-            "**Welcome to Astral! We are glad you are here.**\n\n"
+            "**Welcome to Anime Genesis! We are glad you are here.**\n\n"
             "Here you will find the primary guidelines that help maintain a respectful, safe, and enjoyable environment for all members. "
             "Please ensure you follow these rules, as violations may result in disciplinary actions.\n\n"
             "While the list provided covers the most important expectations, it is not exhaustive. "
             "Staff may enforce additional rules or take action at their discretion when necessary to preserve a positive and orderly community atmosphere.\n\n"
             "If you are ever uncertain about a rule, or if you wish to raise concerns, suggestions, or questions, please feel free to reach out to any staff member. "
-            "We are here to help ensure that your experience in Astral is both enjoyable and welcoming."
+            "We are here to help ensure that your experience in Anime Genesis is both enjoyable and welcoming."
         ),
         color=discord.Color.dark_theme(),
     )
@@ -114,7 +114,7 @@ class RulesSelect(discord.ui.Select):
             description=text,
             color=color,
         )
-        embed.set_footer(text="Astral Server Rules")
+        embed.set_footer(text="Anime Genesis Server Rules")
         await interaction.response.send_message(embed=embed, ephemeral=True)
 
 
@@ -156,7 +156,7 @@ class Rules(commands.Cog):
         await post_and_pin_rules(channel)
         print(f"Rules: posted and pinned rules panel to #{channel.name}")
 
-    @app_commands.command(name="rules", description="View the Astral server rules")
+    @app_commands.command(name="rules", description="View the Anime Genesis server rules")
     async def rules(self, interaction: discord.Interaction):
         await interaction.response.send_message(embed=build_rules_embed(), view=RulesView())
 

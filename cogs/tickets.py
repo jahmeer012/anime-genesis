@@ -41,7 +41,7 @@ async def create_ticket_channel(
 class StaffApplicationModal(discord.ui.Modal, title="Staff Application"):
     roblox_username = discord.ui.TextInput(
         label="Your Roblox Username",
-        placeholder="e.g. AstralPlayer123",
+        placeholder="e.g. AnimeGenesisPlayer123",
         required=True,
         max_length=50,
     )
@@ -248,7 +248,7 @@ class Tickets(commands.Cog):
             return
 
         embed = discord.Embed(
-            title="🎫 Astral Support & Applications",
+            title="🎫 Anime Genesis Support & Applications",
             description=(
                 "Need help or want to get involved? Click a button below to open a ticket.\n\n"
                 "📋 **Apply for Staff** — Want to join the team? Fill out an application.\n"
@@ -258,7 +258,7 @@ class Tickets(commands.Cog):
             ),
             color=discord.Color.gold(),
         )
-        embed.set_footer(text="Astral — Open a ticket and we'll get back to you shortly.")
+        embed.set_footer(text="Anime Genesis — Open a ticket and we'll get back to you shortly.")
 
         await interaction.channel.send(embed=embed, view=TicketView())
         await interaction.response.send_message("✅ Ticket panel posted!", ephemeral=True)
